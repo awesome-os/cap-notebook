@@ -1,0 +1,16 @@
+{
+  "name": "@awesome-os/cap-notebook",
+  "version": "0.0.0-t96c57573.ab099717.7b0180ff.0",
+  "type": "module",
+  "description": "Awesome-OS Interactive Markdown Notebook Parser & Static Live-Execution Portal Capability",
+  "exports": {
+    ".": "./src/index.mts",
+    "./capability": "./src/capability.mts"
+  },
+  "scripts": {
+    "test": "node --test tests/notebook.test.mts",
+    "build:prebuilt": "node scripts/build-prebuilt.mts --pack",
+    "build:pages": "node scripts/build-pages.mts"
+  },
+  "license": "Apache-2.0"
+}
