@@ -102,6 +102,10 @@ test('listNotebooks loads starter notebooks from notebooks/', () => {
       'bootstrap/02-clang-cross-buildchain',
       'deploy/01-installer-and-oci-release',
       'editions/01-edition-composer',
+      'everyday/01-welcome-to-awesome-os',
+      'everyday/02-check-your-files',
+      'everyday/03-compare-two-lists',
+      'everyday/04-mini-games-and-relax',
     ],
   );
   assert.ok(notebooks[0]!.cells.some((c) => c.kind === 'code' && c.mode === 'live-js'));
@@ -157,7 +161,7 @@ test('Native Capability facade, manifest.json, and prebuilt/manifest conform to 
   assert.equal(parsed.cells.length, 2);
 
   const listed = cap['notebook.list']();
-  assert.equal(listed.length, 11);
+  assert.equal(listed.length, 15);
 
   const html = cap['notebook.renderHtml'](listed);
   assert.ok(html.startsWith('<!doctype html>'));
