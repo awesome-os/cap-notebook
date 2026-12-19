@@ -54,20 +54,32 @@ function serializeForInlineScript(value: unknown): string {
     .replace(/\u2029/g, '\\u2029');
 }
 
+function walkMarkdownFiles(dir: string, relPrefix = ''): Array<{ full: string; rel: string; slug: string }> {
+  const out: Array<{ full: string; rel: string; slug: string }> = [];
+  const entries = readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
+  for (const entry of entries) {
+    const full = join(dir, entry.name);
+    const rel = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      out.push(...walkMarkdownFiles(full, rel));
+    } else if (entry.isFile() && entry.name.endsWith('.md')) {
+      const slug = rel.replace(/\.md$/, '');
+      out.push({ full, rel, slug });
+    }
+  }
+  return out;
+}
+
 /**
- * Lists and parses all `*.md` notebooks from `notebooksDir` (defaults to this
- * capability's built-in `notebooks/` directory), sorted alphabetically by filename.
+ * Lists and parses all `*.md` notebooks recursively from `notebooksDir`
+ * (supports folders like `bootstrap/`, `boot/`, `editions/`, `deploy/`),
+ * sorted deterministically by relative path.
  */
 export function listNotebooks(notebooksDir: string = DEFAULT_NOTEBOOKS_DIR): ParsedNotebook[] {
-  const entries = readdirSync(notebooksDir)
-    .filter((name) => name.endsWith('.md'))
-    .sort();
-
-  return entries.map((name) => {
-    const full = join(notebooksDir, name);
+  const files = walkMarkdownFiles(notebooksDir);
+  return files.map(({ full, rel, slug }) => {
     const content = readFileSync(full, 'utf8');
-    const slug = name.replace(/\.md$/, '');
-    return parseMarkdownNotebook(slug, `notebooks/${name}`, content);
+    return parseMarkdownNotebook(slug, `notebooks/${rel}`, content);
   });
 }
 
@@ -356,17 +368,30 @@ function esc(s) {
 
 function renderNav() {
   navList.innerHTML = '';
+  const groups = new Map();
   NOTEBOOKS.forEach((nb, idx) => {
-    const btn = document.createElement('button');
-    btn.className = 'nav-btn' + (idx === 0 ? ' active' : '');
-    btn.innerHTML = esc(nb.title) + '<span class="nav-file">' + esc(nb.file) + '</span>';
-    btn.onclick = () => {
-      navList.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      openNotebook(nb);
-    };
-    navList.appendChild(btn);
+    const parts = nb.slug.split('/');
+    const group = parts.length > 1 ? parts[0] : 'core';
+    if (!groups.has(group)) groups.set(group, []);
+    groups.get(group).push({ nb, idx });
   });
+  for (const [group, items] of groups.entries()) {
+    const hdr = document.createElement('div');
+    hdr.style.cssText = 'font-size:10px;font-weight:800;letter-spacing:0.09em;text-transform:uppercase;color:#38bdf8;margin:10px 4px 2px;';
+    hdr.textContent = group === 'core' ? 'CORE LABS' : group.toUpperCase();
+    navList.appendChild(hdr);
+    for (const { nb, idx } of items) {
+      const btn = document.createElement('button');
+      btn.className = 'nav-btn' + (idx === 0 ? ' active' : '');
+      btn.innerHTML = esc(nb.title) + '<span class="nav-file">' + esc(nb.file) + '</span>';
+      btn.onclick = () => {
+        navList.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        openNotebook(nb);
+      };
+      navList.appendChild(btn);
+    }
+  }
   if (NOTEBOOKS.length > 0) {
     openNotebook(NOTEBOOKS[0]);
   } else {

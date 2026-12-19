@@ -1,12 +1,12 @@
 # Release OCI layers for awesome-os/cap-notebook (data-only, SHA-256 pinned)
-# Auto-maintained via SemVer-Triplet Algebra: 0.0.0-t96c57573.ab099717.7b0180ff.0
+# Auto-maintained via SemVer-Triplet Algebra: 0.0.0-t96c57573.ab099717.08f9fe88.0
 abi=96c57573
 signature=ab099717
-impl=7b0180ff
-version=0.0.0-t96c57573.ab099717.7b0180ff.0
-release=https://github.com/awesome-os/cap-notebook/releases/download/v0.0.0-t96c57573.ab099717.7b0180ff.0
-source_commit=31b55194aa06c8b55bd80c64b86910b65bf640e3
-win32_x86_64=6872384d628b86ac004aa09376f90a7a28f67c6eeeb4cd7f68444d67db05de13
-linux_x86_64=6872384d628b86ac004aa09376f90a7a28f67c6eeeb4cd7f68444d67db05de13
-linux_aarch64=6872384d628b86ac004aa09376f90a7a28f67c6eeeb4cd7f68444d67db05de13
-darwin_arm64=6872384d628b86ac004aa09376f90a7a28f67c6eeeb4cd7f68444d67db05de13
+impl=08f9fe88
+version=0.0.0-t96c57573.ab099717.08f9fe88.0
+release=https://github.com/awesome-os/cap-notebook/releases/download/v0.0.0-t96c57573.ab099717.08f9fe88.0
+source_commit=c37277456bd20ad6fd025515c867780b770e3255
+win32_x86_64=e4e81c60bddad85af1109999e6435ace541a59a3db485ec1d1af52f88efe6481
+linux_x86_64=e4e81c60bddad85af1109999e6435ace541a59a3db485ec1d1af52f88efe6481
+linux_aarch64=e4e81c60bddad85af1109999e6435ace541a59a3db485ec1d1af52f88efe6481
+darwin_arm64=e4e81c60bddad85af1109999e6435ace541a59a3db485ec1d1af52f88efe6481

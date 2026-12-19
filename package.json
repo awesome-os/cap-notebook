@@ -1,6 +1,6 @@
 {
   "name": "@awesome-os/cap-notebook",
-  "version": "0.0.0-t96c57573.ab099717.7b0180ff.0",
+  "version": "0.0.0-t96c57573.ab099717.08f9fe88.0",
   "type": "module",
   "description": "Awesome-OS Interactive Markdown Notebook Parser & Static Live-Execution Portal Capability",
   "exports": {
