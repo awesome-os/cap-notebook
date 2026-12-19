@@ -90,7 +90,7 @@ test('listNotebooks loads starter notebooks from notebooks/', () => {
   assert.ok(notebooks.length >= 2);
   assert.deepEqual(
     notebooks.map((n) => n.slug),
-    ['01-camera-pan-zoom', '02-native-capabilities'],
+    ['01-camera-pan-zoom', '02-native-capabilities', '03-cap-labels-categorical-integrity', '04-forensic-lab-stack', '05-game-dna-live-lab', '06-cap-t2-rivr-compiler'],
   );
   assert.ok(notebooks[0]!.cells.some((c) => c.kind === 'code' && c.mode === 'live-js'));
   assert.ok(notebooks[0]!.cells.some((c) => c.kind === 'code' && c.mode === 'live-html'));
@@ -145,7 +145,7 @@ test('Native Capability facade, manifest.json, and prebuilt/manifest conform to 
   assert.equal(parsed.cells.length, 2);
 
   const listed = cap['notebook.list']();
-  assert.equal(listed.length, 2);
+  assert.equal(listed.length, 6);
 
   const html = cap['notebook.renderHtml'](listed);
   assert.ok(html.startsWith('<!doctype html>'));
